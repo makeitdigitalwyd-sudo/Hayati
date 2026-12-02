@@ -1,187 +1,356 @@
+```html
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AETHER 3D — Futuristic Floor Plan to 3D Architectural Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>HAYATI – My Islamic Life Companion</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: { 950: '#022c22', 900: '#064e3b', 800: '#065f46', 700: '#047857' },
+            cream: { 50: '#FCFBF7', 100: '#FAF8F2', 200: '#F3EFE4', 300: '#E8E1CF' },
+            gold: { 400: '#E2C044', 500: '#C59B27', 600: '#A67F1B' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg-deep: #06090f;
-      --bg-panel: rgba(13, 19, 31, 0.84);
-      --border-glass: rgba(148, 163, 184, 0.14);
-      --accent-cyan: #38bdf8;
-      --accent-emerald: #34d399;
-      --accent-amber: #f59e0b;
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-arabic { font-family: 'Amiri', serif; }
+    .islamic-pattern {
+      background-image: radial-gradient(circle at 2px 2px, rgba(212, 175, 55, 0.14) 1px, transparent 0);
+      background-size: 24px 24px;
     }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg-deep);
-      color: #e2e8f0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      user-select: none;
-    }
-    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
-    .glass-panel {
-      background: var(--bg-panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .tool-btn {
-      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .tool-btn:hover {
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
-    }
-    .tool-btn.active {
-      background: rgba(56, 189, 248, 0.2);
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #38bdf8;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
-    }
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
-    .subtle-grid-bg {
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.05), transparent 40%);
-    }
+    @media print { aside, nav, header, .no-print { display: none !important; } }
   </style>
 </head>
-<body class="subtle-grid-bg flex flex-col h-screen w-screen overflow-hidden">
+<body class="bg-cream-100 text-slate-900 antialiased transition-colors">
+  <!-- Splash Screen -->
+  <div id="splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-emerald-950 text-cream-100 islamic-pattern transition-opacity duration-500">
+    <div class="w-20 h-20 rounded-2xl bg-emerald-900 border border-gold-500/40 flex items-center justify-center shadow-xl mb-4">
+      <svg class="w-11 h-11 text-gold-400" viewBox="0 0 64 64" fill="none">
+        <path d="M37 14a18 18 0 1 0 15 28 14 14 0 1 1-15-28z" fill="currentColor" />
+        <circle cx="44" cy="21" r="2.5" fill="#FAF8F2" />
+      </svg>
+    </div>
+    <h1 class="text-3xl font-bold tracking-[0.25em] text-cream-50">HAYATI</h1>
+    <p class="mt-1.5 text-xs uppercase tracking-widest text-gold-400">My Islamic Life Companion</p>
+    <p class="mt-3 text-xs text-emerald-100/80 text-center px-6">Organise Your Life. Strengthen Your Faith. Improve Every Day.</p>
+  </div>
 
-  <!-- Top Header Bar -->
-  <header class="h-14 shrink-0 px-3 sm:px-4 flex items-center justify-between border-b border-slate-800/80 bg-[#080c14]/90 backdrop-blur-md z-30">
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400/25 to-emerald-400/20 border border-sky-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-        <i data-lucide="box" class="w-4 h-4 text-sky-400"></i>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-emerald-900 text-cream-50 text-xs font-semibold shadow-lg border border-gold-500/30"></div>
+
+  <!-- Quick Add Modal -->
+  <div id="quickModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-cream-300 dark:border-slate-800">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-base">Universal Quick Add</h3>
+        <button id="closeQuickBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">✕</button>
       </div>
-      <div class="leading-tight">
+      <div class="grid grid-cols-2 gap-3 text-xs font-semibold">
+        <button data-quick="tasks" class="p-4 rounded-xl bg-cream-100 dark:bg-slate-800 hover:bg-emerald-900 hover:text-white transition">Add Task</button>
+        <button data-quick="notes" class="p-4 rounded-xl bg-cream-100 dark:bg-slate-800 hover:bg-emerald-900 hover:text-white transition">Add Note</button>
+        <button data-quick="routine" class="p-4 rounded-xl bg-cream-100 dark:bg-slate-800 hover:bg-emerald-900 hover:text-white transition">Add Habit</button>
+        <button data-quick="journal" class="p-4 rounded-xl bg-cream-100 dark:bg-slate-800 hover:bg-emerald-900 hover:text-white transition">Journal Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="min-h-screen flex">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-emerald-950 text-cream-50 shrink-0 border-r border-emerald-900">
+      <div class="p-5 border-b border-emerald-900 flex items-center justify-between">
+        <div>
+          <h1 class="text-lg font-bold tracking-[0.2em]">HAYATI</h1>
+          <p class="text-[11px] text-gold-400">Islamic Life Companion</p>
+        </div>
+        <button id="desktopQuickBtn" title="Quick Add" class="px-2.5 py-1.5 rounded-xl bg-gold-500 text-emerald-950 font-bold text-sm hover:bg-gold-400">+</button>
+      </div>
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm"></nav>
+      <div class="p-3 border-t border-emerald-900 text-[11px] text-emerald-200/70">
+        Single-File Edition • Local Persistence
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+      <!-- Mobile Header -->
+      <header class="lg:hidden sticky top-0 z-30 bg-emerald-950 text-cream-50 px-4 py-3 flex items-center justify-between shadow-sm">
         <div class="flex items-center gap-2">
-          <span class="text-sm font-semibold tracking-wider text-slate-100">AETHER <span class="text-sky-400">3D</span></span>
-          <span class="hidden md:inline-block text-[10px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/25">Studio v2.4</span>
+          <span class="font-bold tracking-[0.2em] text-base">HAYATI</span>
+          <span class="text-[10px] text-gold-400 border border-gold-500/40 px-2 py-0.5 rounded-full">Companion</span>
         </div>
-        <p class="hidden sm:block text-[11px] text-slate-400">2D Blueprint to 3D Architecture</p>
-      </div>
+        <div class="flex items-center gap-2">
+          <button id="mobileSearchBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-900 text-xs">Search</button>
+          <button id="mobileQuickBtn" class="px-2.5 py-1.5 rounded-xl bg-gold-500 text-emerald-950 font-bold text-xs">+</button>
+        </div>
+      </header>
+
+      <main id="appMain" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto"></main>
     </div>
 
-    <!-- Center Mode & Floor Controls -->
-    <div class="flex items-center gap-2">
-      <!-- View Mode -->
-      <div class="flex items-center p-0.5 rounded-lg bg-slate-900/90 border border-slate-800">
-        <button id="view-split" class="px-2.5 py-1 text-xs font-medium rounded-md transition-all bg-sky-500/20 text-sky-300 border border-sky-500/30" title="Split 2D & 3D">Split</button>
-        <button id="view-2d" class="px-2.5 py-1 text-xs font-medium rounded-md transition-all text-slate-400 hover:text-slate-200" title="2D Blueprint Only">2D</button>
-        <button id="view-3d" class="px-2.5 py-1 text-xs font-medium rounded-md transition-all text-slate-400 hover:text-slate-200" title="3D Studio Only">3D</button>
-      </div>
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-slate-900 border-t border-cream-300 dark:border-slate-800 grid grid-cols-5 py-2 px-1 text-[11px] font-medium"></nav>
+  </div>
 
-      <!-- Floor Selector -->
-      <div class="hidden sm:flex items-center p-0.5 rounded-lg bg-slate-900/90 border border-slate-800">
-        <button id="floor-0" class="px-2.5 py-1 text-xs font-medium rounded-md transition-all bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Ground</button>
-        <button id="floor-1" class="px-2.5 py-1 text-xs font-medium rounded-md transition-all text-slate-400 hover:text-slate-200">First</button>
-        <button id="floor-all" class="px-2.5 py-1 text-xs font-medium rounded-md transition-all text-slate-400 hover:text-slate-200">All 3D</button>
-      </div>
-    </div>
+  <script>
+    const STORAGE_KEY = 'hayati_companion_v2';
+    const todayISO = () => {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    };
 
-    <!-- Right Actions -->
-    <div class="flex items-center gap-2">
-      <input type="file" id="image-upload-input" accept="image/*" class="hidden" />
-      <button id="btn-upload-plan" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500 hover:bg-sky-400 text-slate-950 transition-all shadow-[0_0_20px_rgba(56,189,248,0.3)]">
-        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-        <span>Upload Plan</span>
-      </button>
+    const DAILY_REMINDERS = [
+      { arabic: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا', translation: 'Indeed, with hardship comes ease.', source: "Qur'an 94:6" },
+      { arabic: 'فَاذْكُرُونِي أَذْكُرْكُمْ', translation: 'So remember Me; I will remember you.', source: "Qur'an 2:152" },
+      { arabic: 'وَتَوَكَّلْ عَلَى اللَّهِ ۚ وَكَفَىٰ بِاللَّهِ وَكِيلًا', translation: 'And rely upon Allah; and sufficient is Allah as Disposer of affairs.', source: "Qur'an 33:3" },
+      { arabic: 'أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ', translation: 'The most beloved deeds to Allah are those that are most consistent, even if they are small.', source: 'Sahih al-Bukhari & Muslim' }
+    ];
 
-      <div class="relative">
-        <button id="btn-presets-toggle" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-all">
-          <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i>
-          <span class="hidden md:inline">Projects</span>
+    const DEFAULT_STATE = {
+      profile: { fullName: 'Believer', location: '', hijriOffsetDays: 0, theme: 'light', monthlyBudget: 0, vaultAutoLockMinutes: 5 },
+      prayers: [],
+      quran: [],
+      dhikr: [
+        { id: 'dh1', title: 'Morning Adhkar', arabicText: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ', category: 'Morning adhkar', dailyTarget: 1, todayCount: 0, lastDate: todayISO() },
+        { id: 'dh2', title: 'Istighfar', arabicText: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', category: 'Istighfar', dailyTarget: 100, todayCount: 0, lastDate: todayISO() }
+      ],
+      sunnah: [],
+      qadha: {
+        Fajr: { init: 0, done: 0, target: 1 },
+        Dhuhr: { init: 0, done: 0, target: 1 },
+        Asr: { init: 0, done: 0, target: 1 },
+        Maghrib: { init: 0, done: 0, target: 1 },
+        Isha: { init: 0, done: 0, target: 1 }
+      },
+      learning: [],
+      habits: [],
+      sleep: [],
+      tasks: [],
+      notes: [],
+      goals: [],
+      vision: { mission: '', islamic: '', professional: '', learning: '', priorities: '' },
+      health: [],
+      finance: [],
+      journal: [],
+      events: [],
+      vaultMeta: null,
+      vaultRecords: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let state = loadState();
+    let activeView = 'dashboard';
+    let spiritualTab = 'prayers';
+    let spiritualDate = todayISO();
+    let taskView = 'list';
+    let taskFilterCat = 'All';
+    let taskFilterStatus = 'All';
+    let taskSearch = '';
+    let noteSearch = '';
+    let journalSearch = '';
+    let vaultSearch = '';
+    let vaultKey = null;
+    let vaultDecrypted = {};
+    let vaultRevealed = {};
+    let vaultLockTimer = null;
+    let aiPerms = { tasks: true, habits: true, spiritual: true, learning: true, goals: true, health: false, finance: false, journal: false };
+    let aiReply = '';
+    let chartInstances = [];
+
+    const NAV = [
+      { key: 'dashboard', label: 'Home', icon: 'home' },
+      { key: 'spiritual', label: 'Spiritual', icon: 'moon' },
+      { key: 'routine', label: 'Routine & Habits', icon: 'clock' },
+      { key: 'tasks', label: 'Tasks', icon: 'check-square' },
+      { key: 'analysis', label: 'Analysis', icon: 'bar-chart-3' },
+      { key: 'vault', label: 'Personal Vault', icon: 'shield-check' },
+      { key: 'notes', label: 'Notes & Knowledge', icon: 'book-open' },
+      { key: 'goals', label: 'Goals & Vision', icon: 'target' },
+      { key: 'health', label: 'Health', icon: 'heart-pulse' },
+      { key: 'finance', label: 'Finance', icon: 'wallet' },
+      { key: 'journal', label: 'Journal', icon: 'book-marked' },
+      { key: 'ai', label: 'AI Life Guide', icon: 'sparkles' },
+      { key: 'calendar', label: 'Calendar', icon: 'calendar' },
+      { key: 'search', label: 'Global Search', icon: 'search' },
+      { key: 'reports', label: 'Reports & Export', icon: 'file-text' },
+      { key: 'settings', label: 'Settings', icon: 'settings' }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function getHijri(offset = 0) {
+      const d = new Date(Date.now() + offset * 86400000);
+      try {
+        return new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      } catch {
+        return 'Hijri calendar';
+      }
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // Web Crypto PBKDF2-SHA256 + AES-256-GCM
+    function toB64(u8) {
+      let bin = '';
+      for (let i = 0; i < u8.byteLength; i++) bin += String.fromCharCode(u8[i]);
+      return btoa(bin);
+    }
+    function fromB64(b) { return Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); }
+    async function deriveKey(pass, saltB64) {
+      const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), { name: 'PBKDF2' }, false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: fromB64(saltB64), iterations: 310000, hash: 'SHA-256' },
+        km,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+    async function encryptPayload(key, obj) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const enc = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+      return { iv: toB64(iv), cipher: toB64(new Uint8Array(enc)) };
+    }
+    async function decryptPayload(key, ivB64, cipherB64) {
+      const dec = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(ivB64) }, key, fromB64(cipherB64));
+      return JSON.parse(new TextDecoder().decode(dec));
+    }
+
+    function resetVaultAutoLock() {
+      if (vaultLockTimer) clearTimeout(vaultLockTimer);
+      if (!vaultKey) return;
+      const mins = Number(state.profile.vaultAutoLockMinutes) || 5;
+      vaultLockTimer = setTimeout(() => {
+        vaultKey = null; vaultDecrypted = {}; vaultRevealed = {};
+        showToast('Vault auto-locked for security.');
+        if (activeView === 'vault') render();
+      }, mins * 60 * 1000);
+    }
+
+    function renderNav() {
+      document.getElementById('sidebarNav').innerHTML = NAV.map((n) => `
+        <button data-nav="${n.key}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition ${activeView === n.key ? 'bg-emerald-800 text-gold-400' : 'text-emerald-100/80 hover:bg-emerald-900'}">
+          <i data-lucide="${n.icon}" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">${n.label}</span>
         </button>
-        <div id="presets-menu" class="hidden absolute right-0 mt-2 w-60 rounded-xl glass-panel p-1.5 z-50">
-          <button data-preset="salam" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-sky-500/15 flex flex-col gap-0.5">
-            <span class="font-medium text-slate-100">2-Story Residence (HOU-285)</span>
-            <span class="text-[10px] text-slate-400">Ground + First Floor · 2889 sq.ft</span>
-          </button>
-          <button data-preset="villa" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-sky-500/15 flex flex-col gap-0.5">
-            <span class="font-medium text-slate-100">Minimalist Glass Pavilion</span>
-            <span class="text-[10px] text-slate-400">Single-story futuristic studio</span>
-          </button>
-          <button data-preset="blank" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-sky-500/15 flex flex-col gap-0.5">
-            <span class="font-medium text-slate-100">Blank Architectural Canvas</span>
-            <span class="text-[10px] text-slate-400">Start drawing from scratch</span>
-          </button>
-        </div>
-      </div>
+      `).join('');
 
-      <button id="btn-export-modal" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-all" title="Export 3D / Blueprint">
-        <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span class="hidden lg:inline">Export</span>
-      </button>
-    </div>
-  </header>
+      const mobileTabs = [
+        { key: 'dashboard', label: 'Home', icon: 'home' },
+        { key: 'spiritual', label: 'Spiritual', icon: 'moon' },
+        { key: 'tasks', label: 'Tasks', icon: 'check-square' },
+        { key: 'analysis', label: 'Analysis', icon: 'bar-chart-3' },
+        { key: 'more', label: 'More', icon: 'layout-grid' }
+      ];
+      document.getElementById('mobileNav').innerHTML = mobileTabs.map((t) => `
+        <button data-nav="${t.key}" class="flex flex-col items-center justify-center py-0.5 ${activeView === t.key ? 'text-emerald-900 dark:text-gold-400 font-bold' : 'text-slate-500'}">
+          <i data-lucide="${t.icon}" class="w-4 h-4 mb-0.5"></i>
+          <span>${t.label}</span>
+        </button>
+      `).join('');
+    }
 
-  <!-- Main Workspace -->
-  <div class="flex-1 relative flex overflow-hidden">
+    function render() {
+      chartInstances.forEach((c) => c.destroy());
+      chartInstances = [];
+      document.documentElement.classList.toggle('dark', state.profile.theme === 'dark');
+      renderNav();
+      const main = document.getElementById('appMain');
+      const today = todayISO();
 
-    <!-- Left Floating Drawing & Edit Tool Dock -->
-    <aside class="absolute left-3 top-3 z-20 glass-panel rounded-2xl p-1.5 flex flex-col gap-1">
-      <button data-tool="select" class="tool-btn active w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Select & Edit (V)">
-        <i data-lucide="mouse-pointer-2" class="w-4 h-4"></i>
-      </button>
-      <button data-tool="wall" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Draw Wall (W)">
-        <i data-lucide="pen-tool" class="w-4 h-4"></i>
-      </button>
-      <button data-tool="room" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Draw Room Box (R)">
-        <i data-lucide="square" class="w-4 h-4"></i>
-      </button>
-      <div class="h-px bg-slate-800 my-0.5"></div>
-      <button data-tool="door" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Place Door on Wall (D)">
-        <i data-lucide="door-open" class="w-4 h-4"></i>
-      </button>
-      <button data-tool="window" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Place Window on Wall (N)">
-        <i data-lucide="app-window" class="w-4 h-4"></i>
-      </button>
-      <button data-tool="stairs" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Place Staircase (S)">
-        <i data-lucide="footprints" class="w-4 h-4"></i>
-      </button>
-      <button data-tool="furniture" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Place 3D Furniture / Car (F)">
-        <i data-lucide="armchair" class="w-4 h-4"></i>
-      </button>
-      <button data-tool="measure" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center" title="Measure Distance (M)">
-        <i data-lucide="ruler" class="w-4 h-4"></i>
-      </button>
-      <div class="h-px bg-slate-800 my-0.5"></div>
-      <button id="btn-undo" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center text-slate-400" title="Undo (Ctrl+Z)">
+      if (activeView === 'more') {
+        main.innerHTML = `
+          <div class="space-y-4">
+            <h2 class="text-xl font-bold">All Modules</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${NAV.filter((i) => !['dashboard', 'spiritual', 'tasks', 'analysis'].includes(i.key)).map((i) => `
+                <button data-nav="${i.key}" class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-cream-300 dark:border-slate-800 shadow-sm hover:border-emerald-700 transition">
+                  <i data-lucide="${i.icon}" class="w-5 h-5 text-emerald-800 dark:text-gold-400"></i>
+                  <span class="text-xs font-semibold">${i.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (activeView === 'dashboard') {
+        const greg = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        const hijri = getHijri(state.profile.hijriOffsetDays || 0);
+        const rem = DAILY_REMINDERS[new Date().getDate() % DAILY_REMINDERS.length];
+        const todayPrayers = state.prayers.filter((p) => p.date === today).length;
+        const todayPages = state.quran.filter((q) => q.date === today).reduce((s, q) => s + Number(q.pages || 0), 0);
+        const todayDhikr = state.dhikr.reduce((s, d) => s + (d.lastDate === today ? Number(d.todayCount || 0) : 0), 0);
+        const lessonsDone = state.learning.reduce((s, l) => s + Number(l.done || 0), 0);
+        const pending = state.tasks.filter((t) => t.status !== 'Completed' && t.status !== 'Cancelled');
+        const doneTasks = state.tasks.filter((t) => t.status === 'Completed').length;
+        const habitsDone = state.habits.filter((h) => h.completions && h.completions[today]).length;
+        const minsLogged = state.tasks.filter((t) => t.status === 'Completed').reduce((s, t) => s + Number(t.est || 0), 0);
+        const todaySleep = state.sleep.find((s) => s.date === today);
+
+        main.innerHTML = `
+          <div class="space-y-6">
+            <section class="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-cream-50 p-6 shadow-lg islamic-pattern">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                  <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold">Assalamu Alaikum, ${esc(state.profile.fullName)}</p>
+                  <h2 class="text-2xl sm:text-3xl font-bold mt-1">${greg}</h2>
+                  <p class="text-sm text-emerald-100/90 mt-0.5">${hijri}</p>
+                </div>
+                <div class="bg-emerald-950/60 border border-gold-500/30 rounded-2xl p-4 max-w-md">
+                  <p class="font-arabic text-xl text-right text-gold-400" dir="rtl">${rem.arabic}</p>
+                  <p class="text-xs text-cream-100 mt-1">${rem.translation}</p>
+                  <p class="text-[11px] text-emerald-200/70 mt-1">— ${rem.source}</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-cream-300 dark:border-slate-800"><p class="text-xs text-slate-500">Completed Tasks</p><p class="text-2xl font-bold text-emerald-900 dark:text-gold-400 mt-1">${doneTasks}</p><p class="text-[11px] text-slate-400">${pending.length} remaining</p></div>
+              <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-cream-300 dark:border-slate-800"><p class="text-xs text-slate-500">Habit Completion</p><p class="text-2xl font-bold text-emerald-900 dark:text-gold-400 mt-1">${habitsDone}/${state.habits.length}</p><p class="text-[11px] text-slate-400">Today's routine</p></div>
+              <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-cream-300 dark:border-slate-800"><p class="text-xs text-slate-500">Time Logged</p><p class="text-2xl font-bold text-emerald-900 dark:text-gold-400 mt-1">${minsLogged}m</p><p class="text-[11px] text-slate-400">Completed tasks</p></div>
+              <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-cream-300 dark:border-slate-800"><p class="text-xs text-slate-500">Sleep Logged</p><p class="text-2xl font-bold text-emerald-900 dark:text-gold-400 mt-1">${todaySleep ? todaySleep.hours + 'h' : '—'}</p><p class="text-[11px] text-slate-400">${todaySleep ? 'Wake: ' + todaySleep.actualWake : 'Not logged today'}</p></div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-cream-300 dark:border-slate-800 space-y-3">
+                <div class="flex justify-between items-center"><h3 class="font-bold text-base">Spiritual Summary</h3><button data-nav="spiritual" class="text-xs font-semibold text-emerald-800 dark:text-gold-400 hover:underline">Open Spiritual →</button></div>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                  <div class="p-3 rounded-xl bg-cream-100 dark:bg-slate-800"><p class="text-xs text-slate-500">Prayers Today</p><p class="font-bold text-lg">${todayPrayers} / 5</p></div>
+                  <div class="p-3 rounded-xl bg-cream-100 dark:bg-slate-800"><p class="text-xs text-slate-500">Qur'an Today</p><p class="font-bold text-lg">${todayPages} pages</p></div>
+                  <div class="p-3 rounded-xl bg-cream-100 dark:bg-slate-800"><p class="text-xs text-slate-500">Dhikr Today</p><p class="font-bold text-lg">${todayDhikr}</p></div>
+                  <div class="p-3 rounded- border-transparent flex items-center justify-center text-slate-400" title="Undo (Ctrl+Z)">
         <i data-lucide="undo-2" class="w-4 h-4"></i>
       </button>
       <button id="btn-redo" class="tool-btn w-9 h-9 rounded-xl border border-transparent flex items-center justify-center text-slate-400" title="Redo (Ctrl+Y)">
