@@ -53,6 +53,43 @@
   <!-- Toast -->
   <div id="toast" class="hidden fixed top-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-emerald-900 text-cream-50 text-xs font-semibold shadow-lg border border-gold-500/30"></div>
 
+  <!-- Auth Screen -->
+  <div id="authScreen" class="min-h-screen flex items-center justify-center bg-cream-100 islamic-pattern p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-cream-300 overflow-hidden">
+      <div class="bg-emerald-900 text-cream-50 p-7 text-center">
+        <h1 class="text-2xl font-bold tracking-[0.2em]">HAYATI</h1>
+        <p class="text-xs text-gold-400 mt-1">My Islamic Life Companion</p>
+        <p class="text-xs text-emerald-100/80 mt-2">Live multi-device sync powered by Firebase</p>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div id="authError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+        <div id="authInfo" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs"></div>
+        <form id="authForm" class="space-y-3">
+          <div id="authNameWrap" class="hidden">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Full Name</label>
+            <input id="authName" type="text" placeholder="Your full name" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Email</label>
+            <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+          <div id="authPassWrap">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Password</label>
+            <input id="authPassword" type="password" minlength="6" placeholder="••••••••" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+          <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-semibold text-sm transition">Sign In</button>
+        </form>
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <button id="authToggleMode" type="button" class="hover:text-emerald-800 font-medium">Create account</button>
+          <button id="authForgotBtn" type="button" class="hover:text-emerald-800">Forgot password?</button>
+        </div>
+        <div class="pt-3 border-t border-slate-100 text-center">
+          <button id="offlineDemoBtn" type="button" class="text-xs text-slate-400 hover:text-emerald-800 underline">Continue offline on this device only</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Quick Add Modal -->
   <div id="quickModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-cream-300 dark:border-slate-800">
@@ -69,29 +106,27 @@
     </div>
   </div>
 
-  <div class="min-h-screen flex">
-    <!-- Desktop Sidebar -->
+  <!-- App Shell -->
+  <div id="appShell" class="hidden min-h-screen flex">
     <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-emerald-950 text-cream-50 shrink-0 border-r border-emerald-900">
       <div class="p-5 border-b border-emerald-900 flex items-center justify-between">
         <div>
           <h1 class="text-lg font-bold tracking-[0.2em]">HAYATI</h1>
-          <p class="text-[11px] text-gold-400">Islamic Life Companion</p>
+          <p id="syncBadgeDesktop" class="text-[11px] text-gold-400">Connecting...</p>
         </div>
         <button id="desktopQuickBtn" title="Quick Add" class="px-2.5 py-1.5 rounded-xl bg-gold-500 text-emerald-950 font-bold text-sm hover:bg-gold-400">+</button>
       </div>
       <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm"></nav>
-      <div class="p-3 border-t border-emerald-900 text-[11px] text-emerald-200/70">
-        Single-File Edition • Local Persistence
+      <div class="p-3 border-t border-emerald-900">
+        <button id="desktopSignOutBtn" class="w-full py-2 px-3 rounded-xl text-left text-xs text-emerald-200 hover:bg-emerald-900 transition">Sign Out</button>
       </div>
     </aside>
 
-    <!-- Main Container -->
     <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
-      <!-- Mobile Header -->
       <header class="lg:hidden sticky top-0 z-30 bg-emerald-950 text-cream-50 px-4 py-3 flex items-center justify-between shadow-sm">
         <div class="flex items-center gap-2">
           <span class="font-bold tracking-[0.2em] text-base">HAYATI</span>
-          <span class="text-[10px] text-gold-400 border border-gold-500/40 px-2 py-0.5 rounded-full">Companion</span>
+          <span id="syncBadgeMobile" class="text-[10px] text-gold-400 border border-gold-500/40 px-2 py-0.5 rounded-full">Live</span>
         </div>
         <div class="flex items-center gap-2">
           <button id="mobileSearchBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-900 text-xs">Search</button>
@@ -102,12 +137,116 @@
       <main id="appMain" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto"></main>
     </div>
 
-    <!-- Mobile Bottom Navigation -->
     <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-slate-900 border-t border-cream-300 dark:border-slate-800 grid grid-cols-5 py-2 px-1 text-[11px] font-medium"></nav>
   </div>
 
+  <!-- Firebase Live Sync (Auth + Firestore Real-Time onSnapshot) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      updateProfile,
+      updatePassword,
+      deleteUser,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+    import {
+      initializeFirestore,
+      persistentLocalCache,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCI-c3F0_HtJEG1SUHMcnR6_RO7ZZRQpAY",
+      authDomain: "hayathi-3386b.firebaseapp.com",
+      projectId: "hayathi-3386b",
+      storageBucket: "hayathi-3386b.firebasestorage.app",
+      messagingSenderId: "1052185997348",
+      appId: "1:1052185997348:web:fde4aeb8a6da019ba3e8b1",
+      measurementId: "G-JLB0TNND6Z"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = initializeFirestore(app, { localCache: persistentLocalCache() });
+
+    let unsubSnapshot = null;
+
+    window.hayatiCloud = {
+      user: null,
+      offlineMode: false,
+      async login(email, password) {
+        return signInWithEmailAndPassword(auth, email, password);
+      },
+      async register(name, email, password) {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        if (name) await updateProfile(cred.user, { displayName: name });
+        return cred;
+      },
+      async resetPassword(email) {
+        return sendPasswordResetEmail(auth, email);
+      },
+      async changePassword(newPass) {
+        if (!auth.currentUser) throw new Error('Not signed in');
+        return updatePassword(auth.currentUser, newPass);
+      },
+      async deleteAccount() {
+        if (!auth.currentUser) throw new Error('Not signed in');
+        const uid = auth.currentUser.uid;
+        await deleteDoc(doc(db, 'users', uid, 'app', 'state'));
+        return deleteUser(auth.currentUser);
+      },
+      async logout() {
+        if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+        this.offlineMode = false;
+        this.user = null;
+        return signOut(auth);
+      },
+      async pushState(stateObj) {
+        if (!this.user || this.offlineMode) return;
+        try {
+          window.setSyncStatus('Syncing...');
+          await setDoc(doc(db, 'users', this.user.uid, 'app', 'state'), stateObj);
+          window.setSyncStatus('Live • Synced');
+        } catch (err) {
+          window.setSyncStatus('Offline (Queued)');
+        }
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+      window.hayatiCloud.user = user;
+      if (user) {
+        window.hayatiCloud.offlineMode = false;
+        window.onCloudAuthReady(user);
+        const stateRef = doc(db, 'users', user.uid, 'app', 'state');
+        unsubSnapshot = onSnapshot(stateRef, (snap) => {
+          if (snap.exists()) {
+            const remote = snap.data();
+            window.applyRemoteState(remote, snap.metadata.fromCache);
+          } else {
+            window.hayatiCloud.pushState(window.getHayatiState());
+          }
+          window.setSyncStatus(snap.metadata.fromCache ? 'Offline Cache' : 'Live • Synced');
+        }, () => {
+          window.setSyncStatus('Sync Error');
+        });
+      } else if (!window.hayatiCloud.offlineMode) {
+        window.onCloudSignedOut();
+      }
+    });
+  </script>
+
   <script>
-    const STORAGE_KEY = 'hayati_companion_v2';
+    const STORAGE_KEY = 'hayati_companion_v3';
     const todayISO = () => {
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -121,12 +260,13 @@
     ];
 
     const DEFAULT_STATE = {
+      _updatedAt: 0,
       profile: { fullName: 'Believer', location: '', hijriOffsetDays: 0, theme: 'light', monthlyBudget: 0, vaultAutoLockMinutes: 5 },
       prayers: [],
       quran: [],
       dhikr: [
         { id: 'dh1', title: 'Morning Adhkar', arabicText: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ', category: 'Morning adhkar', dailyTarget: 1, todayCount: 0, lastDate: todayISO() },
-        { id: 'dh2', title: 'Istighfar', arabicText: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', category: 'Istighfar', dailyTarget: 100, todayCount: 0, lastDate: todayISO() }
+        { id: 'dh2', title: 'Istighfar', arabicText: 'أَسْتَغْفِرُ اللَّهَ الْعِظِيمَ', category: 'Istighfar', dailyTarget: 100, todayCount: 0, lastDate: todayISO() }
       ],
       sunnah: [],
       qadha: {
@@ -160,9 +300,6 @@
         return structuredClone(DEFAULT_STATE);
       }
     }
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    }
 
     let state = loadState();
     let activeView = 'dashboard';
@@ -182,6 +319,46 @@
     let aiPerms = { tasks: true, habits: true, spiritual: true, learning: true, goals: true, health: false, finance: false, journal: false };
     let aiReply = '';
     let chartInstances = [];
+    let authMode = 'login';
+
+    window.getHayatiState = () => state;
+    window.setSyncStatus = (txt) => {
+      const d = document.getElementById('syncBadgeDesktop');
+      const m = document.getElementById('syncBadgeMobile');
+      if (d) d.textContent = txt;
+      if (m) m.textContent = txt.includes('Live') ? 'Live' : txt;
+    };
+
+    window.applyRemoteState = (remote) => {
+      if (!remote) return;
+      if ((remote._updatedAt || 0) >= (state._updatedAt || 0)) {
+        state = { ...structuredClone(DEFAULT_STATE), ...remote };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        render();
+      }
+    };
+
+    window.onCloudAuthReady = (user) => {
+      if (user?.displayName && state.profile.fullName === 'Believer') {
+        state.profile.fullName = user.displayName;
+      }
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      render();
+    };
+
+    window.onCloudSignedOut = () => {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+    };
+
+    function saveState() {
+      state._updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      if (window.hayatiCloud?.user && !window.hayatiCloud.offlineMode) {
+        window.hayatiCloud.pushState(state);
+      }
+    }
 
     const NAV = [
       { key: 'dashboard', label: 'Home', icon: 'home' },
@@ -222,7 +399,6 @@
       return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    // Web Crypto PBKDF2-SHA256 + AES-256-GCM
     function toB64(u8) {
       let bin = '';
       for (let i = 0; i < u8.byteLength; i++) bin += String.fromCharCode(u8[i]);
@@ -642,7 +818,7 @@
           main.innerHTML = `
             <div class="max-w-md mx-auto mt-6 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-cream-300 dark:border-slate-800 shadow-lg space-y-4">
               <h2 class="font-bold text-lg">Personal Encrypted Vault</h2>
-              <p class="text-xs text-slate-500">Client-side PBKDF2-SHA256 (310,000 iterations) + AES-256-GCM. Your master password is never stored.</p>
+              <p class="text-xs text-slate-500">Client-side PBKDF2-SHA256 (310,000 iterations) + AES-256-GCM. Your master password is never stored or sent to Firebase.</p>
               <form id="vaultUnlockForm" class="space-y-3">
                 <input name="master" type="password" minlength="8" required placeholder="${state.vaultMeta ? 'Enter Master Password to Unlock' : 'Create Master Password (min 8 chars)'}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm" />
                 <button class="w-full py-2.5 rounded-xl bg-emerald-900 text-white text-sm font-semibold">${state.vaultMeta ? 'Unlock Vault' : 'Initialize Encrypted Vault'}</button>
@@ -862,9 +1038,14 @@
             </div>
           </div>`;
       } else if (activeView === 'settings') {
+        const userEmail = window.hayatiCloud?.user?.email || 'Offline Mode';
         main.innerHTML = `
           <div class="space-y-5 max-w-2xl">
-            <h2 class="text-2xl font-bold">Settings & Backup</h2>
+            <h2 class="text-2xl font-bold">Settings & Account</h2>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-cream-300 dark:border-slate-800 flex items-center justify-between text-xs">
+              <span>Signed in as: <strong>${esc(userEmail)}</strong></span>
+              <button id="settingsSignOutBtn" class="px-3 py-1.5 rounded-xl bg-emerald-900 text-white font-semibold">Sign Out</button>
+            </div>
             <form id="settingsForm" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-cream-300 dark:border-slate-800 space-y-3 text-xs">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div><label class="text-slate-500">Full Name</label><input name="fullName" value="${esc(state.profile.fullName)}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm" /></div>
@@ -876,7 +1057,7 @@
             </form>
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-cream-300 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between">
               <button id="exportJsonBtn" class="px-4 py-2 rounded-xl bg-cream-200 dark:bg-slate-800 text-xs font-semibold">Export Full JSON Backup</button>
-              <button id="resetAllBtn" class="px-4 py-2 rounded-xl bg-red-50 text-red-700 text-xs font-semibold">Clear All Local Data</button>
+              <button id="deleteAccountBtn" class="px-4 py-2 rounded-xl bg-red-50 text-red-700 text-xs font-semibold">Delete Account & Data</button>
             </div>
           </div>`;
       }
@@ -906,7 +1087,55 @@
       render();
     }
 
-    document.addEventListener('click', (e) => {
+    // Auth UI Handlers
+    document.getElementById('authToggleMode').onclick = () => {
+      authMode = authMode === 'login' ? 'register' : 'login';
+      document.getElementById('authNameWrap').classList.toggle('hidden', authMode !== 'register');
+      document.getElementById('authPassWrap').classList.remove('hidden');
+      document.getElementById('authSubmitBtn').textContent = authMode === 'register' ? 'Create Account' : 'Sign In';
+      document.getElementById('authToggleMode').textContent = authMode === 'register' ? 'Back to Sign In' : 'Create account';
+    };
+
+    document.getElementById('authForgotBtn').onclick = () => {
+      authMode = 'reset';
+      document.getElementById('authNameWrap').classList.add('hidden');
+      document.getElementById('authPassWrap').classList.add('hidden');
+      document.getElementById('authSubmitBtn').textContent = 'Send Reset Link';
+    };
+
+    document.getElementById('offlineDemoBtn').onclick = () => {
+      if (window.hayatiCloud) window.hayatiCloud.offlineMode = true;
+      window.setSyncStatus('Offline Mode');
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      render();
+    };
+
+    document.getElementById('authForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authError');
+      const infoEl = document.getElementById('authInfo');
+      errEl.classList.add('hidden'); infoEl.classList.add('hidden');
+      const email = document.getElementById('authEmail').value.trim();
+      const pass = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value.trim();
+      try {
+        if (authMode === 'login') {
+          await window.hayatiCloud.login(email, pass);
+        } else if (authMode === 'register') {
+          await window.hayatiCloud.register(name, email, pass);
+        } else {
+          await window.hayatiCloud.resetPassword(email);
+          infoEl.textContent = 'Password reset link sent to your email.';
+          infoEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = err?.message || 'Authentication failed.';
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    document.addEventListener('click', async (e) => {
       const navBtn = e.target.closest('[data-nav]');
       if (navBtn) { activeView = navBtn.dataset.nav; render(); return; }
 
@@ -1001,8 +1230,21 @@
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'hayati-backup.json'; a.click();
         return;
       }
-      if (e.target.id === 'resetAllBtn') {
-        state = structuredClone(DEFAULT_STATE); saveState(); vaultKey = null; showToast('Local data cleared'); render(); return;
+      if (e.target.id === 'desktopSignOutBtn' || e.target.id === 'settingsSignOutBtn') {
+        await window.hayatiCloud?.logout();
+        window.onCloudSignedOut();
+        return;
+      }
+      if (e.target.id === 'deleteAccountBtn') {
+        try {
+          if (window.hayatiCloud?.user) await window.hayatiCloud.deleteAccount();
+          state = structuredClone(DEFAULT_STATE);
+          localStorage.removeItem(STORAGE_KEY);
+          showToast('Account and data deleted');
+        } catch (err) {
+          showToast(err?.message || 'Re-login required to delete account');
+        }
+        return;
       }
     });
 
@@ -1038,6 +1280,7 @@
     });
 
     document.addEventListener('submit', async (e) => {
+      if (e.target.id === 'authForm') return;
       e.preventDefault();
       const f = e.target, fd = new FormData(f), t = todayISO();
 
@@ -1126,7 +1369,6 @@
     document.getElementById('mobileSearchBtn').onclick = () => { activeView = 'search'; render(); };
 
     window.addEventListener('DOMContentLoaded', () => {
-      render();
       setTimeout(() => {
         const s = document.getElementById('splash');
         s.style.opacity = '0';
